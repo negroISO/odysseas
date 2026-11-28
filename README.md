@@ -8,7 +8,20 @@ The Vision Pro work was tested with **1.3.0**, package `v262144`. The native app
 
 - **Gameplay stereo (experimental)** creates separate eye images from gameplay depth. Handheld was verified on Vision Pro. The 1600 × 900 docked stereo path passed the simulator check. A Mac shader fixture measured 0.33 ms before and 0.08 ms after replacing integer shifts with subpixel sampling. The headset’s docked pacing and ground shimmer still need live verification.
 - **Built-in VR** can open an immersive space for Odyssey’s own Labo mode, which already supplies separate eye images. The theater disables in-game look-around. Playable-level head tracking, color, and perceived resolution still need live verification. The live gameplay stereo toggle is separate.
-- In an earlier iPhone Cap Kingdom comparison at roughly 60 FPS, on-screen p99 went from 25.00 ms to 16.67 ms. The stereo shader is specific to visionOS presentation.
+
+## Frame-time evidence
+
+Wired iPhone comparison using update 1.3.0 and a stationary Cap Kingdom scene. The older signed build and the updated build both used roughly 120 Hz display ticks in the matched runs. The later build showed steadier delivery in this scene. The third row shows the same later build with a 60 Hz request. These figures describe iPhone presentation. Vision Pro stereo timing needs a separate physical-headset run.
+
+| Run | Average FPS | Frame time p99 | On-screen p99 | Uneven intervals |
+| --- | ---: | ---: | ---: | ---: |
+| Older signed build | 59.86 | 21.20 ms | 25.00 ms | 217 / 1,200 |
+| Updated build, matched 120 Hz | 60.00 | 18.08 ms | 16.67 ms | 0 / 1,200 |
+| Updated build, 60 Hz request | 60.00 | 18.19 ms | 16.67 ms | 0 / 1,200 |
+
+Frame time measures the game frame interval. On-screen time measures how long a presented frame stayed visible. P99 is the 99th percentile. Uneven intervals differ from the target cadence by more than 1 ms. `NA` marks a missing observation in the TSV.
+
+[Sampled frame timings](benchmarks/frame-timing.tsv) · [Runtime log excerpts](benchmarks/runtime-excerpts.txt)
 
 ## Build
 
