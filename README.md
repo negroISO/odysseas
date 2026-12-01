@@ -11,6 +11,8 @@ The Vision Pro work was tested with **1.3.0**, package `v262144`. The native app
 
 ## Frame-time evidence
 
+The build includes a pipeline prewarm list for update 1.3.0. It covers startup and a short handheld Cascade Kingdom route. The host prepares the listed pipelines before the first frame and can still compile newly encountered pipelines during play. This path was exercised on iPhone.
+
 Wired iPhone comparison using update 1.3.0 and a stationary Cap Kingdom scene. The older signed build and the updated build both used roughly 120 Hz display ticks in the matched runs. The later build showed steadier delivery in this scene. The third row shows the same later build with a 60 Hz request. These figures describe iPhone presentation. Vision Pro stereo timing needs a separate physical-headset run.
 
 | Run | Average FPS | Frame time p99 | On-screen p99 | Uneven intervals |
