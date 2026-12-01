@@ -2,6 +2,12 @@
 
 Source and build scripts for running Super Mario Odyssey for Nintendo Switch through nxnative on Apple hardware. The project name is a parody. This is an independent compatibility project with no publisher affiliation. Each build uses a copy of the game and console inputs you provide locally.
 
+## Downloads
+
+Open [Odysseas source preview 2](https://github.com/negroISO/odysseas/releases/tag/v0.1.0-preview.2) and choose **Source code (zip)** or **Source code (tar.gz)** under **Assets**. The archive includes the iOS and visionOS build recipes. Follow the [build instructions](#build) to create and sign the app locally.
+
+[All prereleases](https://github.com/negroISO/odysseas/releases)
+
 ## Support and verification
 
 The Vision Pro work was tested with **1.3.0**, package `v262144`. The native app has a resizable window, DualSense controls, audio route diagnostics, and an optional return to the launcher when closing the game window.
